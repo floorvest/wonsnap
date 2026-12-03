@@ -1,0 +1,64 @@
+[package]
+name = "wonsnap"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+description = "Fast native screenshot & freeform annotation utility with bring-your-own-cloud sharing"
+
+[dependencies]
+# Event loop, Windowing & GPU UI
+winit = "0.30"
+wgpu = "24"
+egui = "0.31"
+egui-wgpu = { version = "0.31", features = ["winit"] }
+egui-winit = "0.31"
+pollster = "0.4"
+
+# OS Integration
+tray-icon = "0.20"
+global-hotkey = "0.6"
+arboard = "3.4"
+rfd = "0.15"
+notify-rust = "4.11"
+directories = "6.0"
+keyring = { version = "3.6", features = ["apple-native", "windows-native", "linux-native"] }
+
+# Screen Capture & Graphics
+xcap = "0.4"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }
+tiny-skia = "0.11"
+ab_glyph = "0.2"
+
+# Async, Networking & Cloud Auth
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "fs", "time"] }
+reqwest = { version = "0.12", features = ["json", "multipart", "rustls-tls"], default-features = false }
+oauth2 = "5.0"
+tiny_http = "0.12"
+open = "5.3"
+async-trait = "0.1"
+hmac = "0.12"
+sha2 = "0.10"
+hex = "0.4"
+
+# Serialization, Errors & Logging
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+toml = "0.8"
+thiserror = "2.0"
+anyhow = "1.0"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+chrono = "0.4"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+objc2-app-kit = { version = "0.3", features = ["NSApplication", "NSRunningApplication"] }
+objc2-foundation = "0.3"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+ashpd = { version = "0.10", optional = true } # Wayland portal fallback
+gtk = "0.18" # tray-icon needs a GTK main loop on Linux
+
+[profile.release]
+lto = "thin"
+strip = true
